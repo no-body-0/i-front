@@ -2180,6 +2180,48 @@ loadAI();
 setInterval(loadMetrics, 4000);
 setInterval(loadAI, 7000);
 </script>
+<script>
+const API = "https://i-back.onrender.com"; // Replace with your Render backend URL
+const btn = document.getElementById("startTrialBtn");
+const emailInput = document.getElementById("userEmail");
+
+btn.addEventListener("click", async () => {
+    const email = emailInput.value.trim();
+    if (!email) {
+        emailInput.focus();
+        emailInput.style.borderColor = "#ef4444"; // red border if empty
+        return;
+    }
+
+    btn.disabled = true;
+    btn.innerText = "Activating...";
+    btn.style.cursor = "wait";
+
+    try {
+        const res = await fetch(`${API}/signup`, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({ email: email })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+            btn.innerText = "Trial Activated ✅";
+            btn.style.background = "linear-gradient(135deg, #22c55e, #14b8a6)"; // green
+            emailInput.disabled = true;
+        } else {
+            btn.disabled = false;
+            btn.innerText = "Start Free Trial";
+            alert("Something went wrong. Try again.");
+        }
+    } catch (err) {
+        console.error(err);
+        btn.disabled = false;
+        btn.innerText = "Start Free Trial";
+        alert("Server error. Try again later.");
+    }
+});
+</script>
               
 </body>
 </html>
