@@ -2156,5 +2156,30 @@ function animate() {
 animate();
 </script>
 
+<script>
+const API = "https://i-back.onrender.com";
+
+async function loadMetrics(){
+  const r = await fetch(API + "/metrics");
+  const d = await r.json();
+
+  document.getElementById("rps").innerText = d.rps;
+  document.getElementById("latency").innerText = d.latency_ms + "ms";
+  document.getElementById("errors").innerText = d.error_rate + "%";
+  document.getElementById("status").innerText = d.status;
+}
+
+async function loadAI(){
+  const r = await fetch(API + "/ai-reasoning");
+  const d = await r.json();
+  document.getElementById("aiReasoning").innerText = d.message;
+}
+
+loadMetrics();
+loadAI();
+setInterval(loadMetrics, 4000);
+setInterval(loadAI, 7000);
+</script>
+              
 </body>
 </html>
